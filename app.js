@@ -6,63 +6,7 @@ function saludar() {
   );
 }
 
-//----------Variables-------------------------------------------------
-let productos = [
-  {
-    id: 1,
-    nombre: "Gorra Yankees",
-    tipo: "beisbol",
-    equipo: "Yankees",
-    precio: 15000,
-  },
-  {
-    id: 2,
-    nombre: "Gorra Dodgers",
-    tipo: "beisbol",
-    equipo: "Dodgers",
-    precio: 15500,
-  },
-  {
-    id: 3,
-    nombre: "Gorra Bulls",
-    tipo: "basquet",
-    equipo: "Bulls",
-    precio: 18000,
-  },
-  {
-    id: 4,
-    nombre: "Gorra Lakers",
-    tipo: "basquet",
-    equipo: "Lakers",
-    precio: 20000,
-  },
-  {
-    id: 5,
-    nombre: "Gorra Mets",
-    tipo: "beisbol",
-    equipo: "Mets",
-    precio: 14500,
-  },
-  {
-    id: 6,
-    nombre: "Gorra Celtics",
-    tipo: "basquet",
-    equipo: "Celtics",
-    precio: 17500,
-  },
-];
-//-------Menú-----------------------------------------------------------------------
-
-saludar();
-
-let dato = prompt(
-  "Ingrese el número del producto que desea comprar: 1.Gorra Yankees, 2.Gorra Dodgers, 3.Gorra Bulls, 4.Gorra Lakers, 5.Gorra Mets, 6.Gorra Celtics"
-);
-let number = parseInt(dato);
-let confirmacion = confirm("¿Confirmas la compra del producto?");
-if (confirmacion) {
-  alert("✅Compra confirmada");
-  
+function elegir() {
   switch (number) {
     case 1:
       console.log(
@@ -191,6 +135,64 @@ if (confirmacion) {
     default:
       console.log("Número inválido");
   }
+}
+
+//----------Variables-------------------------------------------------
+let productos = [
+  {
+    id: 1,
+    nombre: "Gorra Yankees",
+    tipo: "beisbol",
+    equipo: "Yankees",
+    precio: 15000,
+  },
+  {
+    id: 2,
+    nombre: "Gorra Dodgers",
+    tipo: "beisbol",
+    equipo: "Dodgers",
+    precio: 15500,
+  },
+  {
+    id: 3,
+    nombre: "Gorra Bulls",
+    tipo: "basquet",
+    equipo: "Bulls",
+    precio: 18000,
+  },
+  {
+    id: 4,
+    nombre: "Gorra Lakers",
+    tipo: "basquet",
+    equipo: "Lakers",
+    precio: 20000,
+  },
+  {
+    id: 5,
+    nombre: "Gorra Mets",
+    tipo: "beisbol",
+    equipo: "Mets",
+    precio: 14500,
+  },
+  {
+    id: 6,
+    nombre: "Gorra Celtics",
+    tipo: "basquet",
+    equipo: "Celtics",
+    precio: 17500,
+  },
+];
+//-------Menú-----------------------------------------------------------------------
+
+saludar();
+let dato = prompt(
+  "Ingrese el número del producto que desea comprar: 1.Gorra Yankees, 2.Gorra Dodgers, 3.Gorra Bulls, 4.Gorra Lakers, 5.Gorra Mets, 6.Gorra Celtics"
+);
+let number = parseInt(dato);
+let confirmacion = confirm("¿Confirmas la compra del producto?");
+if (confirmacion) {
+  alert("✅Compra confirmada");
+  elegir();
 } else {
   console.log("%c❌Compra cancelada", "color: red; font-size: 15px;");
 }
