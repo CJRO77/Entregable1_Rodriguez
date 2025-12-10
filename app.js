@@ -21,7 +21,7 @@ function elegir() {
 
         console.log("Precio Base: $" + precioBase);
         console.log("IVA (21%): $" + iva);
-        console.log("Precio Final con11 IVA: $" + precioFinal);
+        console.log("Precio Final con IVA: $" + precioFinal);
         console.log(
           "%c--GRACIAS POR TU COMPRA--",
           "color: red; font-weigth: bold;"
@@ -182,17 +182,36 @@ let productos = [
     precio: 17500,
   },
 ];
-//-------Menú-----------------------------------------------------------------------
+//-------Menú con BUCLE---------------------------------------------------------
 
 saludar();
-let dato = prompt(
-  "Ingrese el número del producto que desea comprar: 1.Gorra Yankees, 2.Gorra Dodgers, 3.Gorra Bulls, 4.Gorra Lakers, 5.Gorra Mets, 6.Gorra Celtics"
-);
-let number = parseInt(dato);
+
+let number;
+
+while (true) {
+  let dato = prompt(
+    "Ingrese el número del producto que desea comprar:\n1. Yankees\n2. Dodgers\n3. Bulls\n4. Lakers\n5. Mets\n6. Celtics"
+  );
+
+  if (!dato) {
+    alert("❌ No seleccionaste ningún producto");
+    continue; 
+  }
+
+  number = parseInt(dato);
+
+  if (number >= 1 && number <= 6) {
+    break; 
+  }
+
+  alert("❌ Número inválido. Debe ser del 1 al 6.");
+}
+
 let confirmacion = confirm("¿Confirmas la compra del producto?");
+
 if (confirmacion) {
-  alert("✅Compra confirmada");
+  alert("✅ Compra confirmada");
   elegir();
 } else {
-  console.log("%c❌Compra cancelada", "color: red; font-size: 15px;");
+  console.log("%c❌ Compra cancelada", "color: red; font-size: 15px;");
 }
